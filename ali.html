@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#03060d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta property="og:title" content="For Ali" />
+  <meta property="og:description" content="A little light, made with love from Malika." />
+  <title>For Ali</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%233f78d8' d='M16 28.5C15.5 28.1 3 19.6 3 11.4 3 6.8 6.5 3.5 10.6 3.5c2.5 0 4.6 1.3 5.4 3.2.8-1.9 2.9-3.2 5.4-3.2 4.1 0 7.6 3.3 7.6 7.9 0 8.2-12.5 16.7-13 17.1z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&family=Plus+Jakarta+Sans:wght@200;300&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --night: #03060d;
+      --pearl: #f4efe6;
+      --mist: #b9c4d8;
+      --champagne: #e9cf9f;
+      --serif: 'Playfair Display', 'Didot', 'Bodoni 72', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --settle: cubic-bezier(0.22, 1, 0.36, 1);
+      --foot: max(18px, env(safe-area-inset-bottom));
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: var(--night);
+      color: var(--pearl);
+      font-family: var(--serif);
+      font-style: italic;
+      font-weight: 400;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    :focus-visible {
+      outline: 1.5px solid var(--champagne);
+      outline-offset: 4px;
+    }
+
+    canvas#scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      cursor: default;
+      touch-action: none;
+    }
+
+    body.live canvas#scene {
+      cursor: grab;
+    }
+
+    body.live canvas#scene:active {
+      cursor: grabbing;
+    }
+
+    /* ============================================================
+       ENCHANTED OPENING OVERLAY (Refined Gallery-Grade Entry)
+       ============================================================ */
+    .opening {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      justify-items: center;
+      text-align: center;
+      padding: 0 20px;
+      touch-action: manipulation;
+      transition: opacity 1.15s ease, visibility 0s linear 1.15s;
+    }
+
+    .opening-top {
+      align-self: start;
+      margin-top: calc(max(9.5dvh, 46px) + env(safe-area-inset-top));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .opening-kicker {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 200;
+      font-size: clamp(8.5px, 2.2vw, 11px);
+      letter-spacing: clamp(0.24em, 0.9vw, 0.44em);
+      text-transform: uppercase;
+      padding-left: clamp(0.24em, 0.9vw, 0.44em);
+      color: rgba(233, 207, 159, 0.72);
+      opacity: 0;
+      animation: arrive 1.5s var(--settle) 0.1s forwards;
+    }
+
+    .opening-name {
+      font-size: clamp(2.85rem, 11vw, 5.7rem);
+      font-weight: 400;
+      line-height: 1.06;
+      color: var(--pearl);
+      letter-spacing: 0.02em;
+      text-shadow:
+        0 0 32px rgba(130, 178, 255, 0.28),
+        0 2px 24px rgba(3, 6, 13, 0.7);
+      opacity: 0;
+      animation: arrive 1.7s var(--settle) 0.28s forwards;
+    }
+
+    .opening-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: min(210px, 52vw);
+      margin-top: 2px;
+      opacity: 0;
+      animation: arrive 1.6s var(--settle) 0.55s forwards;
+    }
+
+    .opening-ornament i {
+      flex: 1;
+      height: 1px;
+      display: block;
+      background: linear-gradient(90deg, transparent, rgba(233, 207, 159, 0.58), transparent);
+    }
+
+    .opening-ornament b {
+      font-style: normal;
+      font-weight: 300;
+      font-size: 9px;
+      color: var(--champagne);
+      opacity: 0.85;
+      text-shadow: 0 0 10px rgba(233, 207, 159, 0.75);
+    }
+
+    .opening-bottom {
+      margin-bottom: calc(max(8.5dvh, 42px) + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .opening-sub {
+      font-size: clamp(0.95rem, 3.6vw, 1.12rem);
+      color: rgba(236, 226, 208, 0.74);
+      letter-spacing: 0.03em;
+      opacity: 0;
+      animation: arrive 1.6s var(--settle) 0.78s forwards;
+    }
+
+    .opening-hint {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 200;
+      font-size: clamp(9.5px, 2.5vw, 10.5px);
+      letter-spacing: clamp(0.24em, 0.85vw, 0.36em);
+      text-transform: uppercase;
+      padding-left: clamp(0.24em, 0.85vw, 0.36em);
+      color: var(--mist);
+      opacity: 0;
+      animation: arrive 1.6s var(--settle) 1.05s forwards, hintBreath 3.2s ease-in-out 2.65s infinite;
+      transition: color 0.35s ease;
+    }
+
+    .opening:hover .opening-hint {
+      color: var(--pearl);
+    }
+
+    body.started .opening {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @keyframes hintBreath {
+      0%, 100% { opacity: 0.68; }
+      50%      { opacity: 1; }
+    }
+
+    /* ============================================================
+       SUBTLE BOTTOM HEART CAPTION ("for Ali")
+       ============================================================ */
+    .caption {
+      position: fixed;
+      inset-inline: 0;
+      bottom: calc(var(--foot) + 14px);
+      z-index: 2;
+      text-align: center;
+      pointer-events: none;
+      font-size: 1.22rem;
+      letter-spacing: 0.03em;
+      color: var(--pearl);
+      text-shadow: 0 2px 18px rgba(3, 6, 13, 0.9);
+      opacity: 0;
+      transition: opacity 2.2s ease;
+    }
+
+    .caption.visible {
+      opacity: 0.86;
+    }
+
+    /* ============================================================
+       SUNRISE FINALE LETTER ("I love u so much" + sunshine + Malika)
+       ============================================================ */
+    .letter {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 24px 15vh;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .letter h1 {
+      font-weight: 400;
+      font-size: clamp(3.6rem, 9.8vw, 9.4rem);
+      line-height: 1.04;
+      color: var(--pearl);
+      text-shadow:
+        0 0 42px rgba(243, 220, 178, 0.24),
+        0 4px 28px rgba(3, 6, 13, 0.55);
+      opacity: 0;
+      transition: opacity 2.2s ease-in-out;
+    }
+
+    .letter h1 span {
+      white-space: nowrap;
+    }
+
+    .letter-note {
+      margin-top: clamp(20px, 3.4vh, 36px);
+      max-width: min(640px, 88vw);
+      font-size: clamp(1.26rem, 2vw, 1.72rem);
+      line-height: 1.48;
+      text-wrap: balance;
+      color: #e4e2e0;
+      text-shadow: 0 2px 18px rgba(3, 6, 13, 0.72);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 2.4s var(--settle) 1.4s, transform 2.4s var(--settle) 1.4s;
+    }
+
+    .letter-sign {
+      margin-top: clamp(24px, 4vh, 42px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      text-shadow: 0 2px 16px rgba(3, 6, 13, 0.78);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 2.4s var(--settle) 2.5s, transform 2.4s var(--settle) 2.5s;
+    }
+
+    .letter-sign-rule {
+      width: 44px;
+      height: 1px;
+      margin-bottom: 6px;
+      background: linear-gradient(90deg, transparent, rgba(233, 207, 159, 0.58), transparent);
+    }
+
+    .letter-sign-kicker {
+      font-family: var(--sans);
+      font-style: normal;
+      font-weight: 200;
+      font-size: clamp(9.5px, 1vw, 11px);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      padding-left: 0.38em;
+      color: rgba(233, 207, 159, 0.76);
+    }
+
+    .letter-sign-from {
+      font-size: clamp(1.15rem, 1.55vw, 1.38rem);
+      color: #f3dcb2;
+      letter-spacing: 0.03em;
+    }
+
+    .letter.visible h1 {
+      opacity: 1;
+    }
+
+    .letter.visible .letter-note,
+    .letter.visible .letter-sign {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================================================
+       BOTTOM-LEFT MINIMALIST DOCK (Spotify + Music/Replay Icons)
+       ============================================================ */
+    .dock {
+      position: fixed;
+      left: max(20px, env(safe-area-inset-left));
+      bottom: var(--foot);
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.4s ease 0.5s;
+    }
+
+    body.started .dock {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .player {
+      width: min(300px, calc(100vw - 40px));
+      height: 80px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0a111f;
+      box-shadow: 0 12px 34px rgba(0, 3, 12, 0.65);
+      transition: opacity 0.45s var(--settle), transform 0.45s var(--settle);
+    }
+
+    .player.collapsed {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+
+    .player iframe {
+      width: 100%;
+      height: 80px;
+      border: 0;
+      display: block;
+    }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      margin-left: -12px;
+    }
+
+    .tool-btn {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--mist);
+      opacity: 0.62;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: opacity 0.25s ease, color 0.25s ease, transform 0.18s ease;
+    }
+
+    .tool-btn:hover {
+      opacity: 1;
+      color: var(--pearl);
+    }
+
+    .tool-btn:active {
+      transform: scale(0.92);
+    }
+
+    .tool-btn.playing {
+      color: var(--champagne);
+      opacity: 0.92;
+    }
+
+    .tool-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @media (max-width: 760px) {
+      .dock {
+        left: max(16px, env(safe-area-inset-left));
+      }
+      .player {
+        width: min(300px, calc(100vw - 32px));
+      }
+      .letter {
+        padding: calc(20px + env(safe-area-inset-top)) 22px calc(19dvh + env(safe-area-inset-bottom));
+      }
+      .letter h1 {
+        font-size: clamp(2.85rem, 13.2vw, 4.9rem);
+      }
+      .letter h1 span {
+        display: block;
+      }
+      .letter-note {
+        font-size: clamp(1.06rem, 4.4vw, 1.42rem);
+        line-height: 1.52;
+      }
+      body.dock-open .caption {
+        opacity: 0;
+      }
+    }
+
+    @media (max-height: 520px) {
+      .opening-top {
+        margin-top: calc(6dvh + env(safe-area-inset-top));
+        gap: 6px;
+      }
+      .opening-name {
+        font-size: clamp(2.1rem, 6vw, 3.4rem);
+      }
+      .opening-bottom {
+        margin-bottom: calc(5.5dvh + env(safe-area-inset-bottom));
+      }
+      .letter {
+        padding: 16px 24px 10dvh;
+      }
+      .letter h1 {
+        font-size: clamp(2.2rem, 7vw, 4.2rem);
+      }
+      .letter-note {
+        margin-top: 14px;
+        font-size: clamp(1rem, 2.2vw, 1.3rem);
+      }
+      .letter-sign {
+        margin-top: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .opening-kicker, .opening-name, .opening-ornament, .opening-sub, .opening-hint {
+        animation-duration: 0.01s;
+        animation-delay: 0s;
+      }
+      .letter-note, .letter-sign { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <button id="opening" class="opening" type="button" aria-label="Touch the light to begin">
+    <span class="opening-top">
+      <span class="opening-kicker">a little light, made for you</span>
+      <span class="opening-name">For Ali</span>
+      <span class="opening-ornament" aria-hidden="true"><i></i><b>✦</b><i></i></span>
+    </span>
+    <span class="opening-bottom">
+      <span class="opening-sub">from Malika</span>
+      <span class="opening-hint">Touch the light to begin</span>
+    </span>
+  </button>
+
+  <div id="caption" class="caption" aria-hidden="true">for Ali</div>
+
+  <section id="letter" class="letter" aria-live="polite">
+    <h1 id="line"><span>I love you</span> <span>so much</span></h1>
+    <p class="letter-note">Please always smile,<br />because your smile is brighter than the sunshine.</p>
+    <div class="letter-sign">
+      <span class="letter-sign-rule" aria-hidden="true"></span>
+      <span class="letter-sign-kicker">made with love</span>
+      <span class="letter-sign-from">from Malika</span>
+    </div>
+  </section>
+
+  <div class="dock" aria-label="Controls">
+    <div id="player" class="player collapsed">
+      <div id="spotifyHost"></div>
+    </div>
+    <div class="tools">
+      <button id="musicBtn" class="tool-btn" type="button" aria-label="Show or hide the song" title="Music">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+      </button>
+      <button id="replayBtn" class="tool-btn" type="button" aria-label="Watch again from the beginning" title="Replay">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+          <path d="M3 3v5h5"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+  <script>
+    (() => {
+      'use strict';
+
+      // ============================================================
+      // SNAPPY, FLOWING CINEMATIC TIMELINE (No long waiting!)
+      //   0.0 - 1.15s : Star launches swiftly with golden-silver comet trail
+      //   1.15 - 4.2s : Spirals upward & crystallizes pavé sapphire heart bottom-up!
+      //   4.2 - end   : Interactive 3D Pavé Heart + Silk Ribbons + Rippling Ocean
+      //   Dissolve    : Upper-right stardust dissolve + warm golden-peach sunrise
+      //   Letter      : "I love u so much" / sunshine note / "for Ali, from Malika"
+      // ============================================================
+      const T_ORBIT_START    = 1.15;
+      const T_LIVE_START     = 4.25;
+      const T_CAPTION_IN     = 5.10;
+      const DEFAULT_DISSOLVE = 15.8; // Dynamically synced to Spotify song end when playing!
+      const DISSOLVE_DUR     = 4.4;
+      const LETTER_OFFSET    = 3.1;
+
+      const SPOTIFY_TRACK_ID = '2MRJ3Oqb5yAONPvQyoWnQ9';
+
+      const canvas = document.getElementById('scene');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const openingBtn = document.getElementById('opening');
+      const captionEl = document.getElementById('caption');
+      const letterEl = document.getElementById('letter');
+      const playerEl = document.getElementById('player');
+      const musicBtn = document.getElementById('musicBtn');
+      const replayBtn = document.getElementById('replayBtn');
+
+      // Half-res reflection buffer + cached static sky gradient
+      const reflBuf = document.createElement('canvas');
+      const reflCtx = reflBuf.getContext('2d', { alpha: false });
+
+      const state = {
+        started: false,
+        idleT: 0,
+        t: 0,
+        smoothDt: 1 / 60,
+        w: window.innerWidth,
+        h: window.innerHeight,
+        dpr: Math.min(window.devicePixelRatio || 1, 1.35), // Silky 60 FPS on laptop & crisp on Retina!
+        horizonY: Math.round(window.innerHeight * 0.745),
+        rotY: 0,
+        rotX: 0.08,
+        velY: 0,
+        velX: 0,
+        hoverTiltY: 0,
+        hoverTiltX: 0,
+        openingFade: 1,
+        pointerX: window.innerWidth * 0.5,
+        pointerY: window.innerHeight * 0.5,
+        dragging: false,
+        dragMoved: false,
+        lastX: 0,
+        lastY: 0,
+        dissolveStart: DEFAULT_DISSOLVE,
+        dissolveEnd: DEFAULT_DISSOLVE + DISSOLVE_DUR,
+        letterIn: DEFAULT_DISSOLVE + LETTER_OFFSET,
+        liveSet: false,
+        captionSet: false,
+        dissolveSet: false,
+        letterSet: false,
+        dockOpen: false,
+        autoOpened: false,
+        spotifyLoaded: false,
+        spotifyReady: false,
+        spotifyController: null,
+        spotifyPlaying: false,
+        pendingPlay: false,
+        autoplayCheckTimer: null,
+        autoCollapseTimer: null
+      };
+
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const smoothstep = (e0, e1, x) => {
+        const u = clamp((x - e0) / (e1 - e0), 0, 1);
+        return u * u * (3 - 2 * u);
+      };
+      const easeInOutCubic = (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
+      const easeOutCubic = (u) => 1 - Math.pow(1 - u, 3);
+
+      // ============================================================
+      // PRE-RENDERED SPRITES (15x FASTER -> LOCKED SILKY 60 FPS!)
+      //   - 14 multi-faceted brilliant-cut Pavé Sapphire & Diamond Gem Sprites
+      //   - Optical 4-point Cross Star Sprite (zero per-frame gradients!)
+      //   - Soft Glow Sprites & Sunrise Aura Sprite
+      // ============================================================
+      function makeGlow(size, stops) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const g = c.getContext('2d');
+        const half = size * 0.5;
+        const grad = g.createRadialGradient(half, half, 0, half, half, half);
+        stops.forEach(([p, col]) => grad.addColorStop(p, col));
+        g.fillStyle = grad;
+        g.fillRect(0, 0, size, size);
+        return c;
+      }
+
+      const sprWhiteGlow = makeGlow(64, [
+        [0.0, 'rgba(255, 255, 255, 1.0)'],
+        [0.24, 'rgba(220, 238, 255, 0.72)'],
+        [0.62, 'rgba(92, 154, 245, 0.22)'],
+        [1.0, 'rgba(30, 80, 190, 0.0)']
+      ]);
+
+      const sprGoldGlow = makeGlow(48, [
+        [0.0, 'rgba(255, 250, 236, 1.0)'],
+        [0.32, 'rgba(238, 212, 162, 0.74)'],
+        [1.0, 'rgba(233, 207, 159, 0.0)']
+      ]);
+
+      const sprBlueGlow = makeGlow(48, [
+        [0.0, 'rgba(236, 248, 255, 0.96)'],
+        [0.34, 'rgba(84, 148, 242, 0.64)'],
+        [1.0, 'rgba(24, 68, 170, 0.0)']
+      ]);
+
+      const sprSunriseGlow = makeGlow(256, [
+        [0.0, 'rgba(248, 214, 164, 0.95)'],
+        [0.34, 'rgba(218, 152, 118, 0.50)'],
+        [0.68, 'rgba(72, 62, 128, 0.20)'],
+        [1.0, 'rgba(3, 6, 13, 0.0)']
+      ]);
+
+      const sprTwilightMist = makeGlow(256, [
+        [0.0, 'rgba(74, 132, 232, 0.55)'],
+        [0.42, 'rgba(28, 62, 142, 0.28)'],
+        [0.72, 'rgba(233, 207, 159, 0.10)'],
+        [1.0, 'rgba(3, 6, 13, 0.0)']
+      ]);
+
+      // Pre-rendered ultra-crisp 4-point optical star sprite (1 drawImage call!)
+      function makeCrossStarSprite(size, rgbCore, rgbHalo) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const g = c.getContext('2d');
+        const mid = size * 0.5;
+
+        const halo = g.createRadialGradient(mid, mid, 0, mid, mid, mid * 0.45);
+        halo.addColorStop(0, `rgba(${rgbCore}, 1)`);
+        halo.addColorStop(0.35, `rgba(${rgbHalo}, 0.55)`);
+        halo.addColorStop(1, `rgba(${rgbHalo}, 0)`);
+        g.fillStyle = halo;
+        g.fillRect(0, 0, size, size);
+
+        const drawRay = (horiz) => {
+          const len = mid * 0.96;
+          const gr = horiz
+            ? g.createLinearGradient(mid - len, mid, mid + len, mid)
+            : g.createLinearGradient(mid, mid - len, mid, mid + len);
+          gr.addColorStop(0, `rgba(${rgbCore}, 0)`);
+          gr.addColorStop(0.5, `rgba(${rgbCore}, 1)`);
+          gr.addColorStop(1, `rgba(${rgbCore}, 0)`);
+          g.fillStyle = gr;
+          g.beginPath();
+          if (horiz) g.ellipse(mid, mid, len, Math.max(1.2, size * 0.018), 0, 0, Math.PI * 2);
+          else g.ellipse(mid, mid, Math.max(1.2, size * 0.018), len * 0.88, 0, 0, Math.PI * 2);
+          g.fill();
+        };
+        drawRay(true);
+        drawRay(false);
+        return c;
+      }
+
+      const sprCrossWhite = makeCrossStarSprite(128, '248, 252, 255', '128, 182, 255');
+      const sprCrossGold  = makeCrossStarSprite(128, '255, 246, 224', '233, 207, 159');
+
+      // Pre-rendered 14-shade Pavé Brilliant-Cut Sapphire & Diamond Sprites!
+      // Each sprite is a genuine multi-faceted gemstone set in dark midnight bezel -> 1 drawImage() per stone!
+      const GEM_SHADES = 14;
+      const gemSprites = [];
+      (function buildGemSprites() {
+        const S = 32;
+        const mid = S * 0.5;
+        const rad = S * 0.42;
+
+        for (let idx = 0; idx < GEM_SHADES; idx++) {
+          const lit = idx / (GEM_SHADES - 1); // 0 = deep cobalt shadow -> 1 = brilliant white diamond!
+          const c = document.createElement('canvas');
+          c.width = S; c.height = S;
+          const g = c.getContext('2d');
+
+          let R, G, B;
+          if (lit < 0.36) {
+            const k = lit / 0.36;
+            R = lerp(11, 32, k); G = lerp(24, 76, k); B = lerp(84, 178, k);
+          } else if (lit < 0.68) {
+            const k = (lit - 0.36) / 0.32;
+            R = lerp(32, 140, k); G = lerp(76, 176, k); B = lerp(178, 235, k);
+          } else {
+            const k = (lit - 0.68) / 0.32;
+            R = lerp(140, 250, k); G = lerp(176, 252, k); B = lerp(235, 255, k);
+          }
+
+          // 1. Dark pavé bezel backing (gives crisp tactile jewelry separation!)
+          g.fillStyle = '#040a1a';
+          g.beginPath();
+          g.arc(mid, mid, rad * 1.12, 0, Math.PI * 2);
+          g.fill();
+
+          // 2. Octagonal brilliant-cut crown body
+          g.fillStyle = `rgb(${R | 0}, ${G | 0}, ${B | 0})`;
+          g.beginPath();
+          for (let k = 0; k < 8; k++) {
+            const a = (k / 8) * Math.PI * 2 + Math.PI / 8;
+            const vx = mid + Math.cos(a) * rad;
+            const vy = mid + Math.sin(a) * rad;
+            if (k === 0) g.moveTo(vx, vy); else g.lineTo(vx, vy);
+          }
+          g.closePath();
+          g.fill();
+
+          // 3. Lower-right shadow facet (adds real 3D cut-gemstone depth!)
+          g.fillStyle = `rgba(6, 16, 48, ${(0.42 - lit * 0.28).toFixed(2)})`;
+          g.beginPath();
+          g.moveTo(mid, mid);
+          g.lineTo(mid + rad, mid);
+          g.lineTo(mid + rad * 0.7, mid + rad * 0.7);
+          g.lineTo(mid, mid + rad);
+          g.closePath();
+          g.fill();
+
+          // 4. Crisp upper-left diamond table reflection
+          const tabA = clamp(0.32 + lit * 0.62, 0.25, 0.96);
+          g.fillStyle = `rgba(246, 251, 255, ${tabA.toFixed(2)})`;
+          g.beginPath();
+          for (let k = 0; k < 4; k++) {
+            const a = (k / 4) * Math.PI * 2 + Math.PI / 4;
+            const vx = mid - rad * 0.14 + Math.cos(a) * rad * 0.44;
+            const vy = mid - rad * 0.14 + Math.sin(a) * rad * 0.44;
+            if (k === 0) g.moveTo(vx, vy); else g.lineTo(vx, vy);
+          }
+          g.closePath();
+          g.fill();
+
+          // 5. Pinpoint incandescent highlight on top-left edge
+          if (lit > 0.42) {
+            g.fillStyle = '#ffffff';
+            g.beginPath();
+            g.arc(mid - rad * 0.28, mid - rad * 0.28, rad * 0.20, 0, Math.PI * 2);
+            g.fill();
+          }
+
+          gemSprites.push(c);
+        }
+      })();
+
+      const isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+      function resize() {
+        const vv = window.visualViewport;
+        state.w = Math.round(vv ? vv.width : window.innerWidth);
+        state.h = Math.round(vv ? vv.height : window.innerHeight);
+        state.isPortrait = state.h > state.w * 1.15;
+        state.dpr = Math.min(window.devicePixelRatio || 1, state.w < 768 ? 1.5 : 1.35);
+        state.horizonY = Math.round(state.h * (state.isPortrait ? 0.725 : 0.745));
+
+        canvas.width = Math.floor(state.w * state.dpr);
+        canvas.height = Math.floor(state.h * state.dpr);
+        ctx.setTransform(state.dpr, 0, 0, state.dpr, 0, 0);
+
+        reflBuf.width = Math.max(1, Math.floor(state.w * 0.42));
+        reflBuf.height = Math.max(1, Math.floor(state.horizonY * 0.42));
+      }
+
+      // ============================================================
+      // PRE-LOADED AUTO-PLAYING & AUTO-REPEATING SPOTIFY PLAYER
+      //   - Pre-loads silently on page open so it is ready immediately
+      //   - Triggers playback on entry click ("Touch the light to begin")
+      //   - Seamlessly loops 30s preview (or full song) forever
+      //   - Smart fallback: if a strict browser blocks iframe autoplay,
+      //     gently slides up the compact player and auto-hides it once playing
+      // ============================================================
+      let spotifyApiRef = null;
+
+      function setDockOpen(open, isAuto = false) {
+        state.dockOpen = open;
+        state.autoOpened = open ? isAuto : false;
+        playerEl.classList.toggle('collapsed', !open);
+        document.body.classList.toggle('dock-open', open);
+      }
+
+      function tryPlaySpotify() {
+        if (state.spotifyController && state.spotifyReady) {
+          try {
+            state.spotifyController.play();
+          } catch (_) {}
+        } else {
+          state.pendingPlay = true;
+          ensureSpotifyLoaded();
+        }
+      }
+
+      window.onSpotifyIframeApiReady = (IFrameAPI) => {
+        spotifyApiRef = IFrameAPI;
+        if (!state.spotifyController) {
+          state.spotifyLoaded = true;
+          mountSpotifyController();
+        }
+      };
+
+      function mountSpotifyController() {
+        const host = document.getElementById('spotifyHost');
+        if (!host || state.spotifyController) return;
+
+        if (spotifyApiRef) {
+          host.innerHTML = '';
+          spotifyApiRef.createController(
+            host,
+            {
+              uri: `spotify:track:${SPOTIFY_TRACK_ID}`,
+              width: '100%',
+              height: '80',
+              theme: 'dark'
+            },
+            (controller) => {
+              state.spotifyController = controller;
+              let hasPlayed = false;
+              let looping = false;
+              let lastPos = 0;
+
+              controller.addListener('ready', () => {
+                state.spotifyReady = true;
+                // Attempt immediate autoplay on load or fulfill queued click-play
+                try {
+                  controller.play();
+                } catch (_) {}
+              });
+
+              controller.addListener('playback_update', (e) => {
+                const d = e && e.data ? e.data : null;
+                if (!d) return;
+                const { isPaused, position, duration } = d;
+                const playingNow = !isPaused;
+                state.spotifyPlaying = playingNow;
+                musicBtn.classList.toggle('playing', playingNow);
+
+                if (playingNow) {
+                  state.pendingPlay = false;
+                  if (state.autoplayCheckTimer) {
+                    clearTimeout(state.autoplayCheckTimer);
+                    state.autoplayCheckTimer = null;
+                  }
+
+                  // Auto-tuck the fallback player back down smoothly once music is playing
+                  if (state.autoOpened && !state.autoCollapseTimer) {
+                    state.autoCollapseTimer = setTimeout(() => {
+                      state.autoCollapseTimer = null;
+                      if (state.autoOpened && state.spotifyPlaying) {
+                        setDockOpen(false, false);
+                      }
+                    }, 950);
+                  }
+
+                  if (position > 300) {
+                    hasPlayed = true;
+                    looping = false;
+                    lastPos = position;
+
+                    if (state.started && duration > 14000 && !state.dissolveSet) {
+                      const remSec = Math.max(0, (duration - position) / 1000);
+                      const targetDissolve = Math.max(T_LIVE_START + 7.5, state.t + Math.max(0, remSec - 7.4));
+                      state.dissolveStart = targetDissolve;
+                      state.dissolveEnd   = targetDissolve + DISSOLVE_DUR;
+                      state.letterIn      = targetDissolve + LETTER_OFFSET;
+                    }
+                  }
+
+                  // Seamless repeat right before track/30s-preview ends
+                  if (hasPlayed && duration > 0 && position >= duration - 900 && !looping) {
+                    looping = true;
+                    controller.seek(0);
+                    controller.play();
+                  }
+                } else {
+                  // Catch 30-second preview natural end-pause and loop immediately
+                  const hitEnd =
+                    hasPlayed &&
+                    !looping &&
+                    duration > 0 &&
+                    (position >= duration - 2200 || (position < 450 && lastPos >= duration - 2600));
+                  if (hitEnd) {
+                    looping = true;
+                    lastPos = 0;
+                    controller.seek(0);
+                    controller.play();
+                  }
+                }
+              });
+            }
+          );
+        } else if (!host.querySelector('iframe')) {
+          host.innerHTML = `<iframe src="https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?theme=0&utm_source=iframe-api" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager" title="Spotify Track"></iframe>`;
+        }
+      }
+
+      function ensureSpotifyLoaded() {
+        if (!state.spotifyLoaded) {
+          state.spotifyLoaded = true;
+          mountSpotifyController();
+        }
+      }
+
+      // ============================================================
+      // 3D PAVÉ SAPPHIRE-DIAMOND HEART GEOMETRY (~1,950 FACETED GEMS!)
+      // ============================================================
+      function heartRim(u) {
+        const s = Math.sin(u);
+        const x = 16.0 * s * s * s;
+        const y = 13.0 * Math.cos(u) - 5.0 * Math.cos(2.0 * u) - 2.0 * Math.cos(3.0 * u) - Math.cos(4.0 * u);
+        return {
+          x: x / 14.0,
+          y: (y + 2.45) / 14.0
+        };
+      }
+
+      const stones = [];
+      const bgStars = [];
+      const trailSparks = [];
+      const shootingStars = [];
+      let nextShoot = 2.2;
+
+      function initStars() {
+        bgStars.length = 0;
+        for (let i = 0; i < 155; i++) {
+          bgStars.push({
+            x: Math.random(),
+            y: Math.random() * 0.72,
+            r: 0.45 + Math.random() * 1.15,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.5 + Math.random() * 1.4,
+            gold: Math.random() < 0.24
+          });
+        }
+      }
+
+      function buildPaveHeart() {
+        stones.length = 0;
+        const V_RINGS = 24;
+
+        for (let vi = 0; vi <= V_RINGS; vi++) {
+          const v = -Math.PI * 0.48 + (vi / V_RINGS) * Math.PI * 0.96;
+          const cv = Math.max(Math.cos(v), 0.04);
+          const sv = Math.sin(v);
+          const rScale = Math.pow(cv, 0.68);
+          const ringCount = Math.max(6, Math.round(86 * rScale));
+          const stagger = (vi % 2) * 0.5;
+
+          for (let ui = 0; ui < ringCount; ui++) {
+            const u = ((ui + stagger) / ringCount) * Math.PI * 2.0 + (Math.random() - 0.5) * 0.025;
+            const rim = heartRim(u);
+            const lobeFull = 0.76 + 0.36 * clamp((rim.y + 0.96) / 1.96, 0, 1);
+
+            const x = rim.x * rScale;
+            const y = rim.y * rScale + 0.08 * (1.0 - rScale);
+            const z = 0.58 * sv * lobeFull * (0.42 + 0.58 * Math.pow(cv, 0.26));
+
+            const eps = 0.03;
+            const rNext = heartRim(u + eps);
+            const tx = (rNext.x - rim.x) * rScale;
+            const ty = (rNext.y - rim.y) * rScale;
+            const v2 = v + eps;
+            const cv2 = Math.max(Math.cos(v2), 0.02);
+            const rScale2 = Math.pow(cv2, 0.68);
+            const bx = rim.x * (rScale2 - rScale);
+            const by = (rim.y * rScale2 + 0.08 * (1 - rScale2)) - y;
+            const bz = 0.58 * Math.sin(v2) * lobeFull * (0.42 + 0.58 * Math.pow(cv2, 0.26)) - z;
+
+            let nx = -bz * ty;
+            let ny = bz * tx;
+            let nz = bx * ty - by * tx;
+            const nLen = Math.hypot(nx, ny, nz) || 1.0;
+            nx /= nLen; ny /= nLen; nz /= nLen;
+            if (nx * x + ny * (y - 0.05) + nz * z < 0) {
+              nx = -nx; ny = -ny; nz = -nz;
+            }
+
+            let fnx = nx + (Math.random() - 0.5) * 0.44;
+            let fny = ny + (Math.random() - 0.5) * 0.44;
+            let fnz = nz + (Math.random() - 0.5) * 0.36;
+            const fLen = Math.hypot(fnx, fny, fnz) || 1.0;
+            fnx /= fLen; fny /= fLen; fnz /= fLen;
+
+            const yNorm = clamp((y + 1.05) / 2.02, 0, 1);
+            const buildOrder = clamp(yNorm * 0.86 + ((u / (Math.PI * 2)) * 0.14), 0, 0.99);
+            const dissolveOrder = clamp(((x + 1.15) * 0.36 + (y + 1.05) * 0.42) * 0.62 + Math.random() * 0.28, 0, 0.92);
+
+            stones.push({
+              x, y, z,
+              nx, ny, nz,
+              fnx, fny, fnz,
+              r: 0.044 + Math.random() * 0.022,
+              sparklePhase: Math.random() * Math.PI * 2,
+              sparkleSpeed: 1.6 + Math.random() * 2.6,
+              hueShift: (Math.random() - 0.5) * 0.18,
+              buildOrder,
+              dissolveOrder,
+              driftX: 0.42 + Math.random() * 1.15 + x * 0.35,
+              driftY: 0.55 + Math.random() * 1.35 + y * 0.25,
+              driftZ: (Math.random() - 0.5) * 0.9,
+              swirlSeed: Math.random() * Math.PI * 2
+            });
+          }
+        }
+      }
+
+      // ============================================================
+      // 3D PROJECTION & ROTATION
+      // ============================================================
+      function getScale() {
+        const minDim = Math.min(state.w, state.h);
+        if (state.isPortrait) {
+          // Generous, commanding 3D heart on vertical phones without ever clipping sides or horizon
+          return Math.min(state.w * 0.365, state.horizonY * 0.32);
+        }
+        return minDim * (state.w < 760 ? 0.32 : 0.29);
+      }
+
+      function getCenterY() {
+        return state.horizonY * (state.isPortrait ? 0.545 : 0.525);
+      }
+
+      function project3D(x, y, z) {
+        const cx = state.w * 0.5;
+        const cy = getCenterY();
+        const camZ = 4.2;
+        const persp = camZ / Math.max(0.8, camZ - z);
+        const sc = getScale() * persp;
+        return { x: cx + x * sc, y: cy - y * sc, z, sc };
+      }
+
+      function drawCrossStar(g, x, y, radius, alpha, isGold = false) {
+        if (alpha < 0.02) return;
+        const d = radius * 6.0;
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+        g.globalAlpha = clamp(alpha, 0, 1);
+        g.drawImage(isGold ? sprCrossGold : sprCrossWhite, x - d * 0.5, y - d * 0.5, d, d);
+        g.restore();
+      }
+
+      // C1-continuous, zero-kink Hermite-to-Helix comet path!
+      // Smoothly arcs out of the opening star, sweeps beneath the bottom tip,
+      // and enters the rising 3D spiral with matching position AND velocity!
+      const COMET_ANG0 = -Math.PI * 0.15;
+      const COMET_TURNS = 2.65;
+      const COMET_RAD0 = 0.52;
+      const COMET_Y0 = -1.00;
+      const COMET_Y1 = 0.94;
+      const COMET_ORBIT_DUR = T_LIVE_START - T_ORBIT_START;
+      const COMET_P1X = Math.cos(COMET_ANG0) * COMET_RAD0;
+      const COMET_P1Z = Math.sin(COMET_ANG0) * COMET_RAD0 * 0.62;
+      const COMET_DEDT = 1.85 / COMET_ORBIT_DUR;
+      const COMET_DRDE = 0.86 * Math.PI * 0.78;
+      const COMET_DADE = Math.PI * 2.0 * COMET_TURNS;
+      const COMET_M0X = -1.8 * T_ORBIT_START;
+      const COMET_M0Y =  0.70 * T_ORBIT_START;
+      const COMET_M0Z =  0.35 * T_ORBIT_START;
+      const COMET_M1X = (COMET_DRDE * Math.cos(COMET_ANG0) - COMET_RAD0 * Math.sin(COMET_ANG0) * COMET_DADE) * COMET_DEDT * T_ORBIT_START;
+      const COMET_M1Y = (COMET_Y1 - COMET_Y0) * COMET_DEDT * T_ORBIT_START;
+      const COMET_M1Z = (COMET_DRDE * Math.sin(COMET_ANG0) + COMET_RAD0 * Math.cos(COMET_ANG0) * COMET_DADE) * 0.62 * COMET_DEDT * T_ORBIT_START;
+
+      function getCometPos(t) {
+        if (t < T_ORBIT_START) {
+          const u = clamp(t / T_ORBIT_START, 0, 1);
+          const u2 = u * u;
+          const u3 = u2 * u;
+          const h00 = 2 * u3 - 3 * u2 + 1;
+          const h10 = u3 - 2 * u2 + u;
+          const h01 = -2 * u3 + 3 * u2;
+          const h11 = u3 - u2;
+          return {
+            x: h10 * COMET_M0X + h01 * COMET_P1X + h11 * COMET_M1X,
+            y: h00 * (-0.10) + h10 * COMET_M0Y + h01 * COMET_Y0 + h11 * COMET_M1Y,
+            z: h10 * COMET_M0Z + h01 * COMET_P1Z + h11 * COMET_M1Z
+          };
+        }
+        const u = clamp((t - T_ORBIT_START) / COMET_ORBIT_DUR, 0, 1);
+        const e = 1 - Math.pow(1 - u, 1.85);
+        const ang = COMET_ANG0 + e * COMET_DADE;
+        const y = lerp(COMET_Y0, COMET_Y1, e);
+        const rad = COMET_RAD0 + 0.86 * Math.sin(e * Math.PI * 0.78);
+        return { x: Math.cos(ang) * rad, y, z: Math.sin(ang) * rad * 0.62 };
+      }
+
+      function emitSpark(x, y, gold, slow = false) {
+        if (trailSparks.length > 105) return;
+        const a = Math.random() * Math.PI * 2;
+        const spd = slow ? (4 + Math.random() * 14) : (8 + Math.random() * 24);
+        trailSparks.push({
+          x: x + (Math.random() - 0.5) * 6,
+          y: y + (Math.random() - 0.5) * 6,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd + (slow ? -14 : 4),
+          r: slow ? (2.2 + Math.random() * 3.4) : (2.6 + Math.random() * 4.2),
+          life: 0,
+          maxLife: slow ? (1.2 + Math.random() * 1.1) : (0.65 + Math.random() * 0.75),
+          gold
+        });
+      }
+
+      // ============================================================
+      // TRANSLUCENT 3D SILK CHIFFON RIBBONS (Zero-alloc + 3D parallax!)
+      // ============================================================
+      const RIBBON_STEPS = 32;
+      const ribTopX = new Float32Array(RIBBON_STEPS + 1);
+      const ribTopY = new Float32Array(RIBBON_STEPS + 1);
+      const ribBotX = new Float32Array(RIBBON_STEPS + 1);
+      const ribBotY = new Float32Array(RIBBON_STEPS + 1);
+
+      const silkRibbons = [
+        {
+          x0: -2.95, y0:  0.48, x1:  0.45, y1: -0.28, zBase: -0.62,
+          width: 0.24, twist: 5.2, twistSpd: 0.42, spd: 0.42, ampX: 0.14, ampY: 0.18, phase: 0.3,
+          rgb: '233, 207, 159', alpha: 0.11, edgeRgb: '248, 232, 198', edgeAlpha: 0.36, edgeW: 1.1
+        },
+        {
+          x0: -1.45, y0: -0.34, x1:  3.05, y1:  0.52, zBase: -0.75,
+          width: 0.44, twist: 3.4, twistSpd: -0.30, spd: 0.36, ampX: 0.16, ampY: 0.20, phase: 2.1,
+          rgb: '58, 114, 218', alpha: 0.13, edgeRgb: '142, 188, 255', edgeAlpha: 0.28, edgeW: 1.2
+        },
+        {
+          x0: -2.40, y0: -0.58, x1:  2.45, y1: -0.05, zBase: -0.95,
+          width: 0.28, twist: 4.1, twistSpd: 0.25, spd: 0.28, ampX: 0.12, ampY: 0.15, phase: 4.2,
+          rgb: '112, 164, 240', alpha: 0.08, edgeRgb: '214, 232, 255', edgeAlpha: 0.22, edgeW: 0.9
+        }
+      ];
+
+      function drawSilkRibbon(g, t, vis, cfg) {
+        if (vis < 0.01) return;
+        const reach = clamp(vis * 1.15, 0, 1);
+        const cxView = state.w * 0.5;
+        const cyView = getCenterY();
+        const baseSc = getScale();
+        const parallaxX = Math.sin(state.rotY) * 0.14 + state.hoverTiltY * 0.45;
+        const parallaxY = state.hoverTiltX * 0.28;
+
+        for (let i = 0; i <= RIBBON_STEPS; i++) {
+          const f = i / RIBBON_STEPS;
+          const sf = f * reach;
+          const x = lerp(cfg.x0, cfg.x1, sf) + Math.sin(sf * 4.5 + t * cfg.spd + cfg.phase) * cfg.ampX + parallaxX * (0.4 + 0.6 * f);
+          const y = lerp(cfg.y0, cfg.y1, sf) + Math.sin(sf * 5.2 - t * cfg.spd * 0.8 + cfg.phase) * cfg.ampY + parallaxY;
+          const z = cfg.zBase + Math.cos(sf * 3.8 + t * cfg.spd * 0.65) * 0.35;
+
+          const env = Math.sin(f * Math.PI);
+          const halfW = cfg.width * (0.28 + 0.72 * env);
+          const twist = sf * cfg.twist + t * cfg.twistSpd + cfg.phase;
+          const dy = Math.cos(twist) * halfW;
+          const dz = Math.sin(twist) * halfW * 0.7;
+
+          const pTop = baseSc * (4.2 / Math.max(0.8, 4.2 - (z + dz)));
+          const pBot = baseSc * (4.2 / Math.max(0.8, 4.2 - (z - dz)));
+          ribTopX[i] = cxView + x * pTop;
+          ribTopY[i] = cyView - (y + dy) * pTop;
+          ribBotX[i] = cxView + x * pBot;
+          ribBotY[i] = cyView - (y - dy) * pBot;
+        }
+
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+
+        for (let i = 0; i < RIBBON_STEPS; i++) {
+          const env = Math.sin(((i + 0.5) / RIBBON_STEPS) * Math.PI);
+          const span = Math.abs(ribTopY[i] - ribBotY[i]) + Math.abs(ribTopY[i + 1] - ribBotY[i + 1]);
+          const alpha = vis * env * cfg.alpha * clamp(24 / Math.max(span, 10), 0.7, 2.2);
+          if (alpha < 0.004) continue;
+
+          g.fillStyle = `rgba(${cfg.rgb}, ${clamp(alpha, 0, 0.32).toFixed(3)})`;
+          g.beginPath();
+          g.moveTo(ribTopX[i], ribTopY[i]);
+          g.lineTo(ribTopX[i + 1], ribTopY[i + 1]);
+          g.lineTo(ribBotX[i + 1], ribBotY[i + 1]);
+          g.lineTo(ribBotX[i], ribBotY[i]);
+          g.closePath();
+          g.fill();
+        }
+
+        const drawHem = (xs, ys, aMul) => {
+          g.beginPath();
+          g.moveTo(xs[0], ys[0]);
+          for (let i = 1; i <= RIBBON_STEPS; i++) {
+            g.quadraticCurveTo(xs[i - 1], ys[i - 1], (xs[i - 1] + xs[i]) * 0.5, (ys[i - 1] + ys[i]) * 0.5);
+          }
+          g.strokeStyle = `rgba(${cfg.edgeRgb}, ${(vis * cfg.edgeAlpha * aMul).toFixed(3)})`;
+          g.lineWidth = cfg.edgeW;
+          g.stroke();
+        };
+
+        drawHem(ribTopX, ribTopY, 1.0);
+        drawHem(ribBotX, ribBotY, 0.65);
+        g.restore();
+      }
+
+      // ============================================================
+      // ZERO-ALLOCATION 60 FPS SPRITE-BLITTED 3D PAVÉ JEWEL HEART
+      // ============================================================
+      const stonePool = [];
+      const visibleStones = [];
+      const starGlints = [];
+
+      function renderPaveHeart(g, t, buildProg, dissolveProg) {
+        if (buildProg <= 0.002 && dissolveProg <= 0.002) return;
+
+        while (stonePool.length < stones.length) {
+          stonePool.push({ s: null, x: 0, y: 0, z: 0, rad: 0, fnrx: 0, fnry: 0, fnrz: 0, bT: 0, dEase: 0 });
+        }
+
+        const cxView = state.w * 0.5;
+        const cyView = getCenterY();
+        const baseSc = getScale();
+
+        // Soft sapphire-champagne crystallization aura & living heart glow behind the jewel
+        const auraBase = smoothstep(T_LIVE_START - 1.1, T_LIVE_START + 0.15, t) * (1 - dissolveProg * 1.1);
+        if (auraBase > 0.005) {
+          const revealPulse = Math.exp(-Math.pow((t - (T_LIVE_START + 0.05)) * 1.45, 2));
+          const auraR = baseSc * (2.25 + revealPulse * 0.55 + Math.sin(t * 1.1) * 0.06);
+          g.save();
+          g.globalCompositeOperation = 'lighter';
+          g.globalAlpha = auraBase * (0.16 + revealPulse * 0.24);
+          g.drawImage(sprBlueGlow, cxView - auraR, cyView - auraR, auraR * 2, auraR * 2);
+          if (revealPulse > 0.04) {
+            const flashR = baseSc * (1.55 + revealPulse * 0.45);
+            g.globalAlpha = revealPulse * 0.28 * auraBase;
+            g.drawImage(sprWhiteGlow, cxView - flashR, cyView - flashR, flashR * 2, flashR * 2);
+          }
+          g.restore();
+        }
+
+        const Lx = -0.44, Ly = 0.72, Lz = 0.54;
+        const hx = -0.44, hy = 0.72, hz = 1.54;
+        const hInv = 1 / Math.hypot(hx, hy, hz);
+        const Hx = hx * hInv, Hy = hy * hInv, Hz = hz * hInv;
+
+        const effRotY = state.rotY + state.hoverTiltY;
+        const effRotX = state.rotX + state.hoverTiltX;
+        const cy = Math.cos(effRotY), sy = Math.sin(effRotY);
+        const cx = Math.cos(effRotX), sx = Math.sin(effRotX);
+        const floatY = Math.sin(t * 0.9) * 0.035 * smoothstep(T_LIVE_START - 0.8, T_LIVE_START + 0.8, t) * (1 - dissolveProg);
+
+        // Slow diagonal gallery-spotlight shimmer sweeping across the diamonds every ~4.6s
+        const sweepCycle = (t * 0.58) % 4.6;
+        const sweepActive = sweepCycle < 2.1 && t > T_LIVE_START - 0.4 && dissolveProg < 0.35;
+        const sweepPos = sweepActive ? lerp(-1.75, 1.75, easeInOutCubic(sweepCycle / 2.1)) : 99;
+
+        let visCount = 0;
+
+        for (let i = 0; i < stones.length; i++) {
+          const s = stones[i];
+          const rawBuild = (buildProg - s.buildOrder) / 0.14;
+          if (rawBuild <= 0) continue;
+
+          const bT = rawBuild >= 1 ? 1 : rawBuild;
+          const bEase = 1 - (1 - bT) * (1 - bT) * (1 - bT);
+
+          let dT = 0;
+          if (dissolveProg > 0.001) {
+            const rawD = (dissolveProg - s.dissolveOrder * 0.62) / 0.46;
+            if (rawD >= 1) continue;
+            dT = rawD > 0 ? rawD : 0;
+          }
+          const dEase = dT * dT * (3 - 2 * dT);
+
+          let px = s.x, py = s.y, pz = s.z;
+          if (bT < 0.999) {
+            const sp = (1 - bEase) * 0.52;
+            const ang = s.swirlSeed + (1 - bEase) * 3.6;
+            px += Math.cos(ang) * sp;
+            py -= (1 - bEase) * 0.25;
+            pz += Math.sin(ang) * sp;
+          }
+
+          const rx = px * cy - pz * sy;
+          let rz = px * sy + pz * cy;
+          const ry = py * cx - rz * sx;
+          rz = py * sx + rz * cx;
+
+          const nrz0 = s.nx * sy + s.nz * cy;
+          const nrz = s.ny * sx + nrz0 * cx;
+          if (dEase < 0.05 && bT > 0.95 && nrz < -0.14) continue;
+
+          const fnrx = s.fnx * cy - s.fnz * sy;
+          const fnrz0 = s.fnx * sy + s.fnz * cy;
+          const fnry = s.fny * cx - fnrz0 * sx;
+          const fnrz = s.fny * sx + fnrz0 * cx;
+
+          let wx = rx, wy = ry + floatY, wz = rz;
+          if (dEase > 0.001) {
+            const curl = t * 0.7 + s.swirlSeed;
+            wx += (s.driftX + Math.sin(curl) * 0.28) * dEase * 1.45;
+            wy += (s.driftY + Math.cos(curl * 0.8) * 0.18) * dEase * 1.35;
+            wz += s.driftZ * dEase;
+          }
+
+          const persp = 4.2 / Math.max(0.8, 4.2 - wz);
+          const sc = baseSc * persp;
+          const slot = stonePool[visCount];
+          slot.s = s;
+          slot.x = cxView + wx * sc;
+          slot.y = cyView - wy * sc;
+          slot.z = wz;
+          slot.rad = s.r * sc * (0.45 + 0.55 * bEase) * (1 - dEase * 0.45);
+          slot.fnrx = fnrx;
+          slot.fnry = fnry;
+          slot.fnrz = fnrz;
+          slot.bT = bT;
+          slot.dEase = dEase;
+          visibleStones[visCount] = slot;
+          visCount++;
+        }
+
+        visibleStones.length = visCount;
+        visibleStones.sort((a, b) => a.z - b.z);
+        starGlints.length = 0;
+
+        for (let i = 0; i < visCount; i++) {
+          const it = visibleStones[i];
+          const s = it.s;
+          const x = it.x, y = it.y, rad = it.rad, dEase = it.dEase;
+          if (rad < 0.6) continue;
+
+          if (dEase > 0.26) {
+            const dustA = clamp((1 - dEase) * 1.25, 0, 1);
+            const d = Math.max(3, rad * 3.0);
+            g.globalAlpha = dustA * 0.88;
+            g.drawImage(s.hueShift > 0.04 ? sprWhiteGlow : sprBlueGlow, x - d * 0.5, y - d * 0.5, d, d);
+            continue;
+          }
+
+          const diff = clamp(it.fnrx * Lx + it.fnry * Ly + it.fnrz * Lz, 0, 1);
+          const macroGrad = clamp((s.y + 0.95) / 1.9, 0, 1);
+          const ndh = clamp(it.fnrx * Hx + it.fnry * Hy + it.fnrz * Hz, 0, 1);
+          let spec = Math.pow(ndh, 14) * (0.55 + 0.45 * Math.sin(t * s.sparkleSpeed + s.sparklePhase));
+
+          if (sweepActive) {
+            const diag = s.x * 0.72 + s.y * 0.68 - sweepPos;
+            const band = Math.exp(-diag * diag * 7.5);
+            spec += band * 0.34 * (0.35 + 0.65 * diff);
+          }
+
+          const shade = clamp(diff * 0.58 + macroGrad * 0.44 + spec * 0.65 + s.hueShift, 0, 1);
+          const shadeIdx = Math.min(GEM_SHADES - 1, Math.floor(shade * GEM_SHADES));
+
+          const alpha = clamp(it.bT * (1 - dEase * 1.15), 0, 1);
+          const d = rad * 2.25;
+          g.globalAlpha = alpha;
+          g.drawImage(gemSprites[shadeIdx], x - d * 0.5, y - d * 0.5, d, d);
+
+          if (spec > 0.54 && rad > 2.4) {
+            starGlints.push({ x, y, r: rad * 1.35, a: clamp((spec - 0.48) * 2.1 * alpha, 0, 0.95) });
+          }
+        }
+
+        if (starGlints.length > 0) {
+          g.save();
+          g.globalCompositeOperation = 'lighter';
+          for (let i = 0; i < starGlints.length; i++) {
+            const gl = starGlints[i];
+            const d = gl.r * 5.4;
+            g.globalAlpha = gl.a;
+            g.drawImage(sprCrossWhite, gl.x - d * 0.5, gl.y - d * 0.5, d, d);
+          }
+          g.restore();
+        }
+        g.globalAlpha = 1;
+      }
+
+      // ============================================================
+      // ENCHANTED OPENING CENTERPIECE (Smoothly blooms & dissolves on click!)
+      // ============================================================
+      function renderOpeningMagic(g, clock, fade) {
+        if (fade <= 0.005) return;
+        const w = state.w;
+        const hy = state.horizonY;
+        const originPt = project3D(0, -0.10, 0);
+        const sx = originPt.x;
+        const sy = originPt.y;
+
+        const expand = (1 - fade) * (1 - fade);
+        const distPtr = Math.hypot(state.pointerX - sx, state.pointerY - sy);
+        const hoverBoost = smoothstep(260, 20, distPtr) * fade;
+
+        g.save();
+        g.globalCompositeOperation = 'lighter';
+
+        // 1. Soft twilight sapphire-champagne horizon mist
+        const mistW = Math.max(w * 0.85, 520);
+        const mistH = hy * 0.55;
+        g.globalAlpha = (0.22 + 0.04 * Math.sin(clock * 0.8)) * fade;
+        g.drawImage(sprTwilightMist, w * 0.5 - mistW * 0.5, hy - mistH * 0.62, mistW, mistH);
+
+        // 2. Delicate moonlit reflection aura directly beneath the opening star
+        const pillarW = (140 + hoverBoost * 45) * (1 + expand * 0.6);
+        const pillarH = Math.max(80, hy - sy + 30);
+        g.globalAlpha = (0.14 + hoverBoost * 0.08) * fade;
+        g.drawImage(sprWhiteGlow, sx - pillarW * 0.5, sy - 10, pillarW, pillarH);
+
+        // 3. Two ultra-fine slow-breathing hairline celestial rings (expand gracefully on click!)
+        const r1 = 36 + Math.sin(clock * 1.4) * 5 + hoverBoost * 8 + expand * 78;
+        const r2 = 64 + Math.cos(clock * 1.1) * 7 + hoverBoost * 12 + expand * 125;
+
+        g.strokeStyle = `rgba(233, 207, 159, ${((0.22 + hoverBoost * 0.18) * fade).toFixed(3)})`;
+        g.lineWidth = 0.85;
+        g.beginPath();
+        g.arc(sx, sy, r1, 0, Math.PI * 2);
+        g.stroke();
+
+        g.strokeStyle = `rgba(176, 210, 255, ${((0.14 + hoverBoost * 0.14) * fade).toFixed(3)})`;
+        g.lineWidth = 0.7;
+        g.setLineDash([3, 8]);
+        g.beginPath();
+        g.arc(sx, sy, r2, clock * 0.15, clock * 0.15 + Math.PI * 2);
+        g.stroke();
+        g.setLineDash([]);
+
+        // 4. Three tiny delicate fairy motes orbiting (spiral softly outward on click!)
+        for (let k = 0; k < 3; k++) {
+          const ang = clock * (0.65 + k * 0.22) * (k % 2 === 0 ? 1 : -1) + k * 2.1 + expand * 1.6;
+          const orbR = 26 + k * 17 + hoverBoost * 6 + expand * 72;
+          const mx = sx + Math.cos(ang) * orbR;
+          const my = sy + Math.sin(ang) * orbR * 0.68;
+          const d = 10 + (k === 0 ? 4 : 0);
+          g.globalAlpha = (0.55 + 0.35 * Math.sin(clock * 2.5 + k)) * fade;
+          g.drawImage(k === 1 ? sprGoldGlow : sprWhiteGlow, mx - d * 0.5, my - d * 0.5, d, d);
+        }
+
+        g.restore();
+
+        // 5. Center radiant 4-point star (hands off seamlessly to the launching comet!)
+        if (!state.started) {
+          const breath = 1.0 + 0.10 * Math.sin(clock * 2.1) + hoverBoost * 0.18;
+          drawCrossStar(g, sx, sy, 18 * breath, 0.96, false);
+          drawCrossStar(g, sx, sy, 9 * breath, 0.52, true);
+        }
+      }
+
+      // ============================================================
+      // REAL-TIME RIPPLING MIDNIGHT OCEAN REFLECTION (28 ultra-fast bands!)
+      // ============================================================
+      function renderOceanReflection(t, sunrise) {
+        const w = state.w;
+        const h = state.h;
+        const hy = state.horizonY;
+        const waterH = h - hy;
+        if (waterH <= 2) return;
+
+        reflCtx.drawImage(
+          canvas,
+          0, 0, Math.floor(w * state.dpr), Math.floor(hy * state.dpr),
+          0, 0, reflBuf.width, reflBuf.height
+        );
+
+        const oceanGrad = ctx.createLinearGradient(0, hy, 0, h);
+        if (sunrise > 0.01) {
+          oceanGrad.addColorStop(0, `rgb(${(6 + sunrise * 48) | 0}, ${(12 + sunrise * 34) | 0}, ${(28 + sunrise * 24) | 0})`);
+          oceanGrad.addColorStop(0.45, `rgb(${(4 + sunrise * 24) | 0}, ${(8 + sunrise * 16) | 0}, ${(20 + sunrise * 14) | 0})`);
+          oceanGrad.addColorStop(1, '#02050c');
+        } else {
+          oceanGrad.addColorStop(0, '#050c1d');
+          oceanGrad.addColorStop(0.5, '#030815');
+          oceanGrad.addColorStop(1, '#02040b');
+        }
+        ctx.fillStyle = oceanGrad;
+        ctx.fillRect(0, hy, w, waterH);
+
+        const bands = 28;
+        ctx.save();
+        for (let i = 0; i < bands; i++) {
+          const f0 = i / bands;
+          const f1 = (i + 1) / bands;
+          const y0 = hy + Math.pow(f0, 1.22) * waterH;
+          const y1 = hy + Math.pow(f1, 1.22) * waterH;
+          const sliceH = Math.max(1.5, y1 - y0 + 0.8);
+
+          const srcFrac = 1.0 - clamp(f0 * 0.92, 0.02, 0.98);
+          const srcY = Math.floor(srcFrac * (reflBuf.height - 2));
+          const srcH = Math.max(1, Math.ceil((reflBuf.height / bands) * 1.45));
+
+          const waveAmp = 1.8 + f0 * 11.0;
+          const dx =
+            Math.sin(f0 * 22.0 - t * 2.1) * waveAmp +
+            Math.sin(f0 * 44.0 + t * 1.3) * waveAmp * 0.4;
+
+          ctx.globalAlpha = clamp((0.58 - f0 * 0.34) * (0.86 + 0.14 * Math.sin(f0 * 30.0 - t * 2.3)), 0.08, 0.64);
+          ctx.drawImage(reflBuf, 0, srcY, reflBuf.width, srcH, dx - 16, y0, w + 32, sliceH);
+        }
+        ctx.restore();
+
+        // Subtle atmospheric horizon line
+        const mistGrad = ctx.createLinearGradient(0, hy - 16, 0, hy + 22);
+        if (sunrise > 0.01) {
+          mistGrad.addColorStop(0, 'rgba(3, 6, 13, 0)');
+          mistGrad.addColorStop(0.45, `rgba(243, 212, 162, ${(sunrise * 0.24).toFixed(3)})`);
+          mistGrad.addColorStop(1, 'rgba(3, 6, 13, 0)');
+        } else {
+          mistGrad.addColorStop(0, 'rgba(3, 6, 13, 0)');
+          mistGrad.addColorStop(0.5, 'rgba(22, 46, 94, 0.28)');
+          mistGrad.addColorStop(1, 'rgba(3, 6, 13, 0)');
+        }
+        ctx.fillStyle = mistGrad;
+        ctx.fillRect(0, hy - 16, w, 38);
+      }
+
+      // ============================================================
+      // INTERACTIONS, OPENING TRIGGER & REPLAY
+      // ============================================================
+      function startExperience() {
+        if (state.started) return;
+        state.started = true;
+        state.t = 0;
+        document.body.classList.add('started');
+
+        // Trigger Spotify playback immediately inside user click gesture!
+        tryPlaySpotify();
+
+        // Smart fallback: if browser blocks cross-origin iframe autoplay (e.g. Safari/iOS),
+        // gently show the dark mini-player so user only taps play once (then auto-hides!)
+        if (state.autoplayCheckTimer) clearTimeout(state.autoplayCheckTimer);
+        state.autoplayCheckTimer = setTimeout(() => {
+          state.autoplayCheckTimer = null;
+          if (!state.spotifyPlaying && !state.dockOpen) {
+            setDockOpen(true, true);
+          }
+        }, 1600);
+
+        // Delicate burst of champagne & white sparkles right when touching the light!
+        const originPt = project3D(0, -0.10, 0);
+        for (let i = 0; i < 16; i++) {
+          emitSpark(originPt.x, originPt.y, i % 2 === 0, false);
+        }
+      }
+
+      function replayExperience() {
+        state.t = 0;
+        state.openingFade = 0;
+        state.rotY = 0;
+        state.rotX = 0.08;
+        state.velY = 0;
+        state.velX = 0;
+        state.dissolveStart = DEFAULT_DISSOLVE;
+        state.dissolveEnd   = DEFAULT_DISSOLVE + DISSOLVE_DUR;
+        state.letterIn      = DEFAULT_DISSOLVE + LETTER_OFFSET;
+        state.liveSet = false;
+        state.captionSet = false;
+        state.dissolveSet = false;
+        state.letterSet = false;
+        trailSparks.length = 0;
+
+        document.body.classList.remove('live');
+        captionEl.classList.remove('visible');
+        letterEl.classList.remove('visible');
+
+        if (!state.spotifyPlaying) {
+          tryPlaySpotify();
+        }
+      }
+
+      openingBtn.addEventListener('click', startExperience);
+
+      musicBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        ensureSpotifyLoaded();
+        if (state.autoCollapseTimer) {
+          clearTimeout(state.autoCollapseTimer);
+          state.autoCollapseTimer = null;
+        }
+        setDockOpen(!state.dockOpen, false);
+      });
+
+      replayBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        replayExperience();
+      });
+
+      let lastPtrSpark = 0;
+      let lastDragTime = performance.now();
+      window.addEventListener('pointermove', (e) => {
+        state.pointerX = e.clientX;
+        state.pointerY = e.clientY;
+        const now = performance.now();
+        if (!state.dragging && now - lastPtrSpark > 85) {
+          lastPtrSpark = now;
+          emitSpark(e.clientX, e.clientY, Math.random() < 0.55, true);
+        }
+      });
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!state.started) return;
+        state.dragging = true;
+        state.dragMoved = false;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.velY = 0;
+        state.velX = 0;
+        lastDragTime = performance.now();
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (!state.dragging) return;
+        const now = performance.now();
+        const segDt = Math.max(0.008, (now - lastDragTime) / 1000);
+        lastDragTime = now;
+
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        if (Math.hypot(dx, dy) > 4) state.dragMoved = true;
+
+        if (document.body.classList.contains('live')) {
+          state.rotY += dx * 0.008;
+          state.rotX = clamp(state.rotX + dy * 0.006, -0.78, 0.78);
+          // Frame-rate-independent angular velocity (rad/sec) with smooth low-pass filter
+          state.velY = lerp(state.velY, clamp((dx * 0.0065) / segDt, -5.5, 5.5), 0.45);
+          state.velX = lerp(state.velX, clamp((dy * 0.0045) / segDt, -3.5, 3.5), 0.45);
+        }
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (state.dragging && !state.dragMoved && state.started) {
+          // Gentle champagne-sapphire sparkle ripple on tap (works during sunrise letter too!)
+          for (let i = 0; i < 12; i++) {
+            emitSpark(e.clientX, e.clientY, i % 2 === 0, false);
+          }
+        }
+        state.dragging = false;
+      });
+
+      canvas.addEventListener('pointercancel', () => {
+        state.dragging = false;
+      });
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('orientationchange', () => setTimeout(resize, 120));
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', resize);
+      }
+
+      // ============================================================
+      // SILKY-SMOOTH 60 FPS MAIN LOOP
+      // ============================================================
+      initStars();
+      buildPaveHeart();
+      resize();
+
+      let prevNow = performance.now();
+
+      function animate(now) {
+        const rawDt = clamp((now - prevNow) / 1000, 0.001, 0.04);
+        prevNow = now;
+        state.smoothDt = lerp(state.smoothDt, rawDt, 0.22);
+        const dt = state.smoothDt;
+
+        state.idleT += dt;
+        if (state.started) {
+          const hold = state.dragging && state.t > state.dissolveStart - 1.2 && state.t < state.dissolveStart;
+          if (!hold) state.t += dt;
+          if (state.openingFade > 0) {
+            state.openingFade = Math.max(0, state.openingFade - dt * 1.15);
+          }
+        }
+
+        const t = state.t;
+        const clock = state.started ? t : state.idleT;
+        const w = state.w;
+        const h = state.h;
+        const hy = state.horizonY;
+
+        // Phase milestones
+        if (state.started && !state.liveSet && t >= T_LIVE_START) {
+          state.liveSet = true;
+          document.body.classList.add('live');
+        }
+        if (state.started && !state.captionSet && t >= T_CAPTION_IN) {
+          state.captionSet = true;
+          captionEl.classList.add('visible');
+        }
+        if (state.started && !state.dissolveSet && t >= state.dissolveStart) {
+          state.dissolveSet = true;
+          document.body.classList.remove('live');
+          captionEl.classList.remove('visible');
+        }
+        if (state.started && !state.letterSet && t >= state.letterIn) {
+          state.letterSet = true;
+          letterEl.classList.add('visible');
+        }
+
+        const buildProg = state.started && t >= T_ORBIT_START
+          ? easeInOutCubic(clamp((t - T_ORBIT_START) / (T_LIVE_START - T_ORBIT_START), 0, 1)) * 1.18
+          : 0.0;
+
+        const ribbonVis = state.started
+          ? smoothstep(T_ORBIT_START + 0.85, T_LIVE_START + 0.45, t) * (1 - smoothstep(state.dissolveStart, state.dissolveEnd - 0.5, t))
+          : 0.0;
+
+        const dissolveProg = state.started && t >= state.dissolveStart
+          ? easeInOutCubic(clamp((t - state.dissolveStart) / (state.dissolveEnd - state.dissolveStart), 0, 1))
+          : 0.0;
+
+        const sunrise = state.started
+          ? easeInOutCubic(clamp((t - (state.dissolveStart + 0.5)) / 4.8, 0, 1))
+          : 0.0;
+
+        // Subtle live mouse parallax on desktop/fine pointers (kept centered on touch phones)
+        const liveEase = isFinePointer && state.liveSet && !state.dissolveSet && !state.dragging ? 1 : 0;
+        const targetHoverY = liveEase ? ((state.pointerX / Math.max(1, w) - 0.5) * 0.24) : 0;
+        const targetHoverX = liveEase ? ((state.pointerY / Math.max(1, h) - 0.5) * 0.14) : 0;
+        const hoverLerp = Math.min(1, dt * 2.8);
+        state.hoverTiltY += (targetHoverY - state.hoverTiltY) * hoverLerp;
+        state.hoverTiltX += (targetHoverX - state.hoverTiltX) * hoverLerp;
+
+        // Smooth frame-rate-independent breathing 3D rotation & silk drag inertia
+        if (!state.started) {
+          state.rotY = 0;
+          state.rotX = 0.08;
+        } else if (!state.dragging) {
+          const front = Math.max(Math.cos(state.rotY), 0);
+          const autoSpd = t < T_LIVE_START ? 0.22 : (0.30 - 0.11 * front * front);
+          state.rotY += (autoSpd + state.velY) * dt;
+          state.rotX = clamp(state.rotX + state.velX * dt, -0.78, 0.78);
+          const damp = Math.pow(0.06, dt);
+          state.velY *= damp;
+          state.velX *= damp;
+
+          const targetPitch = 0.07 + 0.045 * Math.sin(t * 0.36);
+          state.rotX += (targetPitch - state.rotX) * Math.min(1, dt * 1.45);
+        }
+
+        // 1. Midnight Sky + Golden-Peach Sunrise Horizon
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, hy);
+        skyGrad.addColorStop(0, '#03060d');
+        skyGrad.addColorStop(0.62, '#060e20');
+        if (sunrise > 0.005) {
+          skyGrad.addColorStop(0.86, `rgb(${(10 + sunrise * 56) | 0}, ${(18 + sunrise * 34) | 0}, ${(42 + sunrise * 28) | 0})`);
+          skyGrad.addColorStop(1, `rgb(${(16 + sunrise * 145) | 0}, ${(28 + sunrise * 88) | 0}, ${(58 + sunrise * 44) | 0})`);
+        } else {
+          skyGrad.addColorStop(1, '#09142a');
+        }
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, hy + 2);
+
+        if (sunrise > 0.01) {
+          const sunW = Math.max(w, h) * 1.05;
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.globalAlpha = sunrise * 0.44;
+          ctx.drawImage(sprSunriseGlow, w * 0.5 - sunW * 0.5, hy - sunW * 0.5, sunW, sunW);
+          ctx.restore();
+
+          // Warm floating golden bokeh embers drifting gently above the sunrise horizon
+          if (Math.random() < 0.20) {
+            emitSpark(w * (0.14 + Math.random() * 0.72), hy - Math.random() * 55, Math.random() < 0.78, true);
+          }
+        }
+
+        // Twinkling pinpoint stars
+        for (let i = 0; i < bgStars.length; i++) {
+          const s = bgStars[i];
+          const tw = 0.22 + 0.78 * (0.5 + 0.5 * Math.sin(clock * s.speed + s.phase));
+          const horizonDim = smoothstep(0.72, 0.38, s.y) * (1 - sunrise * 0.35) + 0.25;
+          ctx.fillStyle = s.gold
+            ? `rgba(243, 220, 178, ${(tw * horizonDim * 0.85).toFixed(3)})`
+            : `rgba(220, 234, 255, ${(tw * horizonDim * 0.85).toFixed(3)})`;
+          ctx.fillRect(s.x * w, s.y * h, s.r * 1.6, s.r * 1.6);
+        }
+
+        // Occasional whisper-quiet shooting star across the midnight sky
+        nextShoot -= dt;
+        if (nextShoot <= 0) {
+          const fromL = Math.random() < 0.55;
+          shootingStars.push({
+            x: fromL ? Math.random() * w * 0.5 : w * (0.5 + Math.random() * 0.5),
+            y: Math.random() * hy * 0.42,
+            vx: (fromL ? 1 : -1) * (340 + Math.random() * 220),
+            vy: 90 + Math.random() * 110,
+            life: 0,
+            maxLife: 0.72 + Math.random() * 0.4,
+            gold: Math.random() < 0.45
+          });
+          nextShoot = 4.2 + Math.random() * 5.2;
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          st.life += dt;
+          if (st.life >= st.maxLife) {
+            shootingStars.splice(i, 1);
+            continue;
+          }
+          st.x += st.vx * dt;
+          st.y += st.vy * dt;
+          const a = Math.sin((st.life / st.maxLife) * Math.PI) * 0.6;
+          ctx.strokeStyle = st.gold ? `rgba(248, 228, 184, ${a.toFixed(3)})` : `rgba(220, 238, 255, ${a.toFixed(3)})`;
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 0.11, st.y - st.vy * 0.11);
+          ctx.stroke();
+        }
+
+        // 2. Enchanted Opening Starlight & Celestial Halo (Smoothly expands & dissolves on click!)
+        if (state.openingFade > 0.005) {
+          renderOpeningMagic(ctx, state.idleT, state.openingFade);
+        }
+
+        // 3. Translucent Silk Chiffon Ribbons (Behind Heart)
+        if (ribbonVis > 0.005) {
+          for (let i = 0; i < silkRibbons.length; i++) {
+            drawSilkRibbon(ctx, t, ribbonVis, silkRibbons[i]);
+          }
+        }
+
+        // 4. Zero-Alloc Sprite-Blitted 3D Pavé Sapphire-Diamond Heart
+        if (state.started) {
+          renderPaveHeart(ctx, t, buildProg, dissolveProg);
+        }
+
+        // 5. Phase 1 & 2 Tapered Luminous Silk Comet Trail (Zero-kink C1 trajectory!)
+        if (state.started && t < T_LIVE_START + 0.30) {
+          const cFade = 1 - smoothstep(T_LIVE_START - 0.18, T_LIVE_START + 0.28, t);
+          const cp = getCometPos(t);
+          const p2 = project3D(cp.x, cp.y, cp.z);
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.lineCap = 'round';
+          const trailSteps = 18;
+          const span = t < T_ORBIT_START ? 0.38 : 0.30;
+          let prevPt = null;
+          for (let i = 0; i <= trailSteps; i++) {
+            const f = i / trailSteps;
+            const sampleT = Math.max(0, t - span * (1 - f));
+            const a = getCometPos(sampleT);
+            const q = project3D(a.x, a.y, a.z);
+            if (prevPt) {
+              const segA = Math.pow(f, 1.7) * 0.72 * cFade;
+              if (segA > 0.01) {
+                ctx.strokeStyle = f > 0.65
+                  ? `rgba(255, 248, 232, ${segA.toFixed(3)})`
+                  : `rgba(233, 207, 159, ${(segA * 0.85).toFixed(3)})`;
+                ctx.lineWidth = 0.6 + f * f * 3.6;
+                ctx.beginPath();
+                ctx.moveTo(prevPt.x, prevPt.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.stroke();
+              }
+            }
+            prevPt = q;
+          }
+          ctx.restore();
+
+          drawCrossStar(ctx, p2.x, p2.y, 13 * cFade + 2, 0.96 * cFade, true);
+          if (t < T_LIVE_START && Math.random() < 0.72) {
+            emitSpark(p2.x, p2.y, Math.random() < 0.62, false);
+          }
+        }
+
+        // Glittering Sparks & Horizon Fireflies
+        if (trailSparks.length > 0) {
+          ctx.save();
+          ctx.globalCompositeOperation = 'lighter';
+          for (let i = trailSparks.length - 1; i >= 0; i--) {
+            const sp = trailSparks[i];
+            sp.life += dt;
+            if (sp.life >= sp.maxLife) {
+              trailSparks.splice(i, 1);
+              continue;
+            }
+            const p = sp.life / sp.maxLife;
+            sp.x += sp.vx * dt;
+            sp.y += sp.vy * dt;
+            const drag = Math.pow(0.32, dt);
+            sp.vx *= drag;
+            sp.vy *= drag;
+            const d = sp.r * 2.8 * (1.1 - p * 0.45);
+            ctx.globalAlpha = Math.pow(1 - p, 1.45);
+            ctx.drawImage(sp.gold ? sprGoldGlow : sprWhiteGlow, sp.x - d * 0.5, sp.y - d * 0.5, d, d);
+          }
+          ctx.restore();
+        }
+
+        // 6. Real-Time Rippling Midnight Ocean Reflection
+        renderOceanReflection(clock, sunrise);
+
+        requestAnimationFrame(animate);
+      }
+
+      requestAnimationFrame(animate);
+    })();
+  </script>
+</body>
+</html>
